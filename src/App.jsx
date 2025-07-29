@@ -3,7 +3,7 @@ import CalanderApp from './Components/CalanderApp'
 
 const App = () => {
   return (
-    <div>
+    <div className='container'>
       <CalanderApp/>
     </div>
   )
