@@ -1,0 +1,60 @@
+import React from 'react'
+
+const CalanderApp = () => {
+  return (
+    <div className='calender-app'>
+      <div className="calander">
+        <h1 className="heading">Calander</h1>
+        <div className="navigate-date">
+          <h2 className='month'>May ,</h2>
+          <h2 className='year'>2024 ,</h2>
+          <div className="buttons">
+            <i className='bx bx-chevrons-left'></i> 
+            <i className='bx bx-chevrons-right'></i> 
+          </div>
+        </div>
+        <div className="weakdays">
+          <span>Sun</span>
+          <span>Mon</span>
+          <span>Tue</span>
+          <span>Wed</span>
+          <span>Thr</span>
+          <span>Fri</span>
+          <span>Sat</span>
+        </div>
+        <div className='days'>
+          {Array.from({ length: 31 }, (_, i) => (
+            <span key={i + 1}>{i + 1}</span>
+          ))}
+        </div>
+      </div>
+      <div className="events">
+        <div className="events-popup">
+          <div className="time-input">
+            <div className="event-popup-time">Time</div>
+            <input className='hours' type="number" name="hours" max={24} min={0} id=""  />
+            <input className='minutes' type="number" name="minutes" max={60} min={0} id=""  />
+          </div>
+          <textarea name="" placeholder='Enter Event Text (Max 60 character)' id=""></textarea>
+          <button className='event-popup-btn'>Add Event</button>
+          <button className='close-event-popup'>
+            <i className='bx bx-x'></i>
+             </button>
+        </div>
+        <div className="event">
+          <div className="event-date-wrapper">
+            <div className="event-date">May 15,2024</div>
+            <div className="event-time">10:00</div>
+          </div>
+          <div className="event-text">Meeting With Ghon</div>
+          <div className="event-buttons">
+            <i className='bx bxs-edit-alt'></i>
+            <i className='bx bxs-edit-alt'></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default CalanderApp
