@@ -35,8 +35,8 @@ const nextMonth = ()=>
       <div className="calander">
         <h1 className="heading">Calander</h1>
         <div className="navigate-date">
-          <h2 className='month'>May ,</h2>
-          <h2 className='year'>2024 </h2>
+          <h2 className='month'> {months[currentMonth]}</h2>
+          <h2 className='year'>{currentYear} </h2>
           <div className="buttons">
             <i className='bx bx-chevrons-left' onClick={prevMonth}></i> 
             <i className='bx bx-chevrons-right' onClick={nextMonth}></i> 
@@ -53,7 +53,14 @@ const nextMonth = ()=>
             <span key={`empty-${index}`}/>
           ))}
          {[...Array(daysInMonth).keys()].map((day) => (
-  <span key={day + 1}>{day + 1}</span>
+  <span 
+  className={`${day + 1 === currentDate.getDate() && 
+               currentMonth === currentDate.getMonth() && 
+               currentYear === currentDate.getFullYear() ? 'current-date' : ''}`} 
+  key={day + 1}
+>
+  {day + 1}
+</span>
 ))}
 
         </div>
